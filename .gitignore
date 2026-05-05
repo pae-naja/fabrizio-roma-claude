@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Secrets - ไม่ commit ขึ้น git เด็ดขาด
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+
+# Wrangler - cache + local state
+.wrangler/
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE / tools
+.vscode/
+.idea/
+.claude/
+*.swp

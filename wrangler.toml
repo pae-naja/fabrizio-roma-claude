@@ -1,0 +1,27 @@
+name = "ai-news-bot"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+# รันทุก 1 ชั่วโมง (ทุกๆ ต้นชั่วโมง)
+[triggers]
+crons = ["0 * * * *"]
+
+# KV namespace สำหรับเก็บข่าวที่เคยส่งแล้ว (กันส่งซ้ำ)
+[[kv_namespaces]]
+binding = "SEEN_NEWS"
+id = "952752232edd49b4ac957140858e3aa4"
+
+# Variables - ใส่ค่าจริงด้วย wrangler secret put
+# GEMINI_API_KEY
+# DISCORD_WEBHOOK_URL
+
+[vars]
+# RSS feeds ที่จะตามอ่าน
+NEWS_SOURCES = """[
+  {"name":"Anthropic","url":"https://www.anthropic.com/engineering/rss.xml","official":true},
+  {"name":"OpenAI","url":"https://openai.com/news/rss.xml","official":true},
+  {"name":"Google DeepMind","url":"https://deepmind.google/blog/rss.xml","official":true},
+  {"name":"TechCrunch AI","url":"https://techcrunch.com/category/artificial-intelligence/feed/","official":false},
+  {"name":"Hacker News AI","url":"https://hnrss.org/newest?q=AI+OR+LLM+OR+Claude+OR+GPT&points=50","official":false},
+  {"name":"Simon Willison","url":"https://simonwillison.net/atom/everything/","official":false}
+]"""

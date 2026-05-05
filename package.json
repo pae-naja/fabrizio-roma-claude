@@ -1,0 +1,15 @@
+{
+  "name": "ai-news-bot",
+  "version": "1.0.0",
+  "description": "AI news aggregator that sends summaries to Telegram every 6 hours",
+  "main": "index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "test": "curl http://localhost:8787/run"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}
